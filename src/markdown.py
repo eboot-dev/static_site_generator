@@ -86,7 +86,7 @@ def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: 
 			continue
 		parts = node.text.split(delimiter)
 		if (len(parts) - 1) % 2 == 1:
-			raise ValueError("Invalid Markdown: unmatched formatting delimiters")
+			raise ValueError(f"Invalid Markdown: unmatched formatting delimiters at <{node.text}> for type: {str(text_type)}")
 		cnt: int = 0
 		for part in parts:
 			if cnt % 2 == 0:
@@ -146,7 +146,7 @@ def block_to_block_type(block: str) -> BlockType:
 	if is_heading(block):
 		return BlockType.HEADING if len(lines) == 1 else BlockType.PARAGRAPH
 	
-	if block.startswith("```\n") and block.endswith("```"):
+	if block.startswith("```") and block.endswith("```"):
 		return BlockType.CODE
 		
 	if is_quote(block):
